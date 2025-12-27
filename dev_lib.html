@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevGuide Pro: A Biblioteca Completa</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --color-structure: #3b82f6; /* Blue */
+            --color-head: #8b5cf6; /* Violet */
+            --color-content: #10b981; /* Emerald */
+            --color-form: #f97316; /* Orange */
+            --color-js-dom: #eab308; /* Yellow */
+            --color-js-logic: #ec4899; /* Pink */
+            --color-js-data: #06b6d4; /* Cyan */
+        }
+        
+        body { font-family: 'Inter', sans-serif; background-color: #f8fafc; color: #1e293b; }
+        code, .font-code { font-family: 'JetBrains Mono', monospace; }
+        
+        /* Code Block Styling */
+        .code-block {
+            background-color: #0f172a; /* Slate-900 */
+            color: #e2e8f0;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            font-size: 0.8rem;
+            line-height: 1.6;
+            overflow-x: auto;
+            position: relative;
+            white-space: pre;
+            font-family: 'JetBrains Mono', monospace;
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+        /* Syntax Highlighting Manual Classes */
+        .syn-tag { color: #38bdf8; } /* Light Blue */
+        .syn-attr { color: #a78bfa; } /* Violet */
+        .syn-val { color: #4ade80; } /* Green */
+        .syn-kw { color: #f472b6; font-weight: bold; } /* Pink */
+        .syn-func { color: #fbbf24; } /* Amber */
+        .syn-comment { color: #64748b; font-style: italic; } /* Slate */
+        .syn-punct { color: #94a3b8; }
+        .syn-str { color: #a5f3fc; } /* Cyan Light */
+        .syn-num { color: #f87171; } /* Red Light */
+    </style>
+</head>
+<body class="flex flex-col lg:flex-row min-h-screen">
+
+    <!-- SIDEBAR DE NAVEGAÇÃO -->
+    <aside class="w-full lg:w-72 bg-white border-r border-slate-200 fixed lg:h-screen z-50 overflow-y-auto hidden lg:block">
+        <div class="p-6 border-b border-slate-100">
+            <h1 class="text-xl font-bold text-slate-900 flex items-center gap-2">
+                <span class="bg-slate-900 text-white p-1 rounded font-code">&lt;/&gt;</span> DevGuide<span class="text-indigo-600">Pro</span>
+            </h1>
+            <p class="text-xs text-slate-500 mt-1">HTML5 & JS ES6+ Completo</p>
+        </div>
+        
+        <nav class="p-4 space-y-1 pb-20">
+            <!-- HTML -->
+            <div class="text-xs font-bold text-slate-900 uppercase tracking-wider mb-2 mt-2 px-2 border-b pb-1">HTML5</div>
+            
+            <a href="#setup" class="nav-link flex items-center gap-3 px-3 py-1.5 text-sm text-slate-600 rounded hover:bg-slate-50 transition-colors">
+                <span class="w-2 h-2 rounded-full bg-blue-500"></span> 1. Setup & Raiz
+            </a>
+            <a href="#head" class="nav-link flex items-center gap-3 px-3 py-1.5 text-sm text-slate-600 rounded hover:bg-slate-50 transition-colors">
+                <span class="w-2 h-2 rounded-full bg-violet-500"></span> 2. Head (Metadados)
+            </a>
+            <a href="#layout" class="nav-link flex items-center gap-3 px-3 py-1.5 text-sm text-slate-600 rounded hover:bg-slate-50 transition-colors">
+                <span class="w-2 h-2 rounded-full bg-indigo-500"></span> 3. Layout Semântico
+            </a>
+            <a href="#text" class="nav-link flex items-center gap-3 px-3 py-1.5 text-sm text-slate-600 rounded hover:bg-slate-50 transition-colors">
+                <span class="w-2 h-2 rounded-full bg-emerald-500"></span> 4. Texto & Formatação
+            </a>
+            <a href="#media" class="nav-link flex items-center gap-3 px-3 py-1.5 text-sm text-slate-600 rounded hover:bg-slate-50 transition-colors">
+                <span class="w-2 h-2 rounded-full bg-teal-500"></span> 5. Mídia (Img/Video)
+            </a>
+            <a href="#tables" class="nav-link flex items-center gap-3 px-3 py-1.5 text-sm text-slate-600 rounded hover:bg-slate-50 transition-colors">
+                <span class="w-2 h-2 rounded-full bg-cyan-600"></span> 6. Tabelas
+            </a>
+            <a href="#forms" class="nav-link flex items-center gap-3 px-3 py-1.5 text-sm text-slate-600 rounded hover:bg-slate-50 transition-colors">
+                <span class="w-2 h-2 rounded-full bg-orange-500"></span> 7. Formulários
+            </a>
+            
+            <!-- JS -->
+            <div class="text-xs font-bold text-slate-900 uppercase tracking-wider mb-2 mt-6 px-2 border-b pb-1">JavaScript Logic</div>
+            
+            <a href="#js-vars" class="nav-link flex items-center gap-3 px-3 py-1.5 text-sm text-slate-600 rounded hover:bg-slate-50 transition-colors">
+                <span class="w-2 h-2 rounded-full bg-pink-500"></span> 8. Variáveis & Tipos
+            </a>
+            <a href="#js-control" class="nav-link flex items-center gap-3 px-3 py-1.5 text-sm text-slate-600 rounded hover:bg-slate-50 transition-colors">
+                <span class="w-2 h-2 rounded-full bg-pink-600"></span> 9. Condicionais (If/Switch)
+            </a>
+            <a href="#js-loops" class="nav-link flex items-center gap-3 px-3 py-1.5 text-sm text-slate-600 rounded hover:bg-slate-50 transition-colors">
+                <span class="w-2 h-2 rounded-full bg-pink-700"></span> 10. Loops (For/While)
+            </a>
+            <a href="#js-functions" class="nav-link flex items-center gap-3 px-3 py-1.5 text-sm text-slate-600 rounded hover:bg-slate-50 transition-colors">
+                <span class="w-2 h-2 rounded-full bg-fuchsia-600"></span> 11. Funções (Arrow)
+            </a>
+
+            <!-- JS DOM & DATA -->
+            <div class="text-xs font-bold text-slate-900 uppercase tracking-wider mb-2 mt-6 px-2 border-b pb-1">JS DOM & Dados</div>
+
+            <a href="#js-dom" class="nav-link flex items-center gap-3 px-3 py-1.5 text-sm text-slate-600 rounded hover:bg-slate-50 transition-colors">
+                <span class="w-2 h-2 rounded-full bg-yellow-500"></span> 12. DOM & Seletores
+            </a>
+            <a href="#js-events" class="nav-link flex items-center gap-3 px-3 py-1.5 text-sm text-slate-600 rounded hover:bg-slate-50 transition-colors">
+                <span class="w-2 h-2 rounded-full bg-yellow-600"></span> 13. Eventos
+            </a>
+            <a href="#js-arrays" class="nav-link flex items-center gap-3 px-3 py-1.5 text-sm text-slate-600 rounded hover:bg-slate-50 transition-colors">
+                <span class="w-2 h-2 rounded-full bg-cyan-500"></span> 14. Arrays (Map/Filter)
+            </a>
+            <a href="#js-async" class="nav-link flex items-center gap-3 px-3 py-1.5 text-sm text-slate-600 rounded hover:bg-slate-50 transition-colors">
+                <span class="w-2 h-2 rounded-full bg-sky-600"></span> 15. Async & Fetch API
+            </a>
+             <a href="#js-storage" class="nav-link flex items-center gap-3 px-3 py-1.5 text-sm text-slate-600 rounded hover:bg-slate-50 transition-colors">
+                <span class="w-2 h-2 rounded-full bg-slate-600"></span> 16. JSON & Storage
+            </a>
+        </nav>
+    </aside>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="flex-1 lg:ml-72 p-4 lg:p-10 pb-20">
+        
+        <!-- Header Mobile -->
+        <div class="lg:hidden mb-8 flex items-center justify-between">
+            <h1 class="text-xl font-bold text-slate-900">DevGuide Pro</h1>
+        </div>
+
+        <!-- Barra de Busca -->
+        <div class="relative max-w-2xl mx-auto mb-12 sticky top-4 z-40">
+            <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                <svg class="h-5 w-5 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+            </div>
+            <input type="text" id="searchInput" 
+                class="block w-full pl-12 pr-4 py-4 border-0 rounded-2xl bg-white shadow-lg ring-1 ring-slate-900/5 focus:ring-2 focus:ring-indigo-500 placeholder:text-slate-400 text-sm font-medium transition-all" 
+                placeholder="Busque: array, video, if, loop, botão...">
+        </div>
+
+        <div class="max-w-5xl mx-auto space-y-16 search-container">
+
+            <!-- 1. SETUP & RAIZ -->
+            <section id="setup" class="scroll-mt-24 group-section">
+                <div class="flex items-center gap-3 mb-6 border-b pb-2">
+                    <span class="text-blue-600 font-bold text-xl">#1</span>
+                    <h2 class="text-2xl font-bold text-slate-900">Setup Inicial</h2>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+                    <table class="w-full text-left border-collapse">
+                        <tbody class="divide-y divide-slate-100 search-list">
+                            <tr>
+                                <td class="p-6 w-1/4 align-top font-code text-blue-600 font-bold">&lt;!DOCTYPE html&gt;</td>
+                                <td class="p-6 align-top">
+                                    <p class="text-slate-600 text-sm mb-2">Define o documento como HTML5. Linha 1 obrigatória.</p>
+                                    <div class="code-block"><span class="syn-tag">&lt;!DOCTYPE html&gt;</span></div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="p-6 w-1/4 align-top font-code text-blue-600 font-bold">&lt;html&gt;</td>
+                                <td class="p-6 align-top">
+                                    <p class="text-slate-600 text-sm mb-2">Raiz do documento. O atributo `lang` é vital.</p>
+                                    <div class="code-block"><span class="syn-tag">&lt;html</span> <span class="syn-attr">lang</span>=<span class="syn-val">"pt-br"</span><span class="syn-tag">&gt;</span>...<span class="syn-tag">&lt;/html&gt;</span></div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- 2. HEAD -->
+            <section id="head" class="scroll-mt-24 group-section">
+                <div class="flex items-center gap-3 mb-6 border-b pb-2">
+                    <span class="text-violet-600 font-bold text-xl">#2</span>
+                    <h2 class="text-2xl font-bold text-slate-900">Head (Configurações)</h2>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+                    <table class="w-full text-left border-collapse">
+                        <tbody class="divide-y divide-slate-100 search-list">
+                            <tr>
+                                <td class="p-6 w-1/4 align-top font-code text-violet-600 font-bold">&lt;meta charset&gt;</td>
+                                <td class="p-6 align-top">
+                                    <p class="text-slate-600 text-sm mb-2">Permite acentos e caracteres especiais (UTF-8).</p>
+                                    <div class="code-block"><span class="syn-tag">&lt;meta</span> <span class="syn-attr">charset</span>=<span class="syn-val">"UTF-8"</span><span class="syn-tag">&gt;</span></div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="p-6 w-1/4 align-top font-code text-violet-600 font-bold">&lt;meta viewport&gt;</td>
+                                <td class="p-6 align-top">
+                                    <p class="text-slate-600 text-sm mb-2">Ativa a responsividade em celulares.</p>
+                                    <div class="code-block"><span class="syn-tag">&lt;meta</span> <span class="syn-attr">name</span>=<span class="syn-val">"viewport"</span> <span class="syn-attr">content</span>=<span class="syn-val">"width=device-width, initial-scale=1.0"</span><span class="syn-tag">&gt;</span></div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="p-6 w-1/4 align-top font-code text-violet-600 font-bold">&lt;title&gt;</td>
+                                <td class="p-6 align-top">
+                                    <p class="text-slate-600 text-sm mb-2">Nome que aparece na aba do navegador.</p>
+                                    <div class="code-block"><span class="syn-tag">&lt;title&gt;</span>Meu Site<span class="syn-tag">&lt;/title&gt;</span></div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="p-6 w-1/4 align-top font-code text-violet-600 font-bold">&lt;link css&gt;</td>
+                                <td class="p-6 align-top">
+                                    <p class="text-slate-600 text-sm mb-2">Conecta folha de estilo externa.</p>
+                                    <div class="code-block"><span class="syn-tag">&lt;link</span> <span class="syn-attr">rel</span>=<span class="syn-val">"stylesheet"</span> <span class="syn-attr">href</span>=<span class="syn-val">"style.css"</span><span class="syn-tag">&gt;</span></div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="p-6 w-1/4 align-top font-code text-violet-600 font-bold">&lt;script&gt;</td>
+                                <td class="p-6 align-top">
+                                    <p class="text-slate-600 text-sm mb-2">Conecta JS externo. Use `defer` para carregar após HTML.</p>
+                                    <div class="code-block"><span class="syn-tag">&lt;script</span> <span class="syn-attr">src</span>=<span class="syn-val">"app.js"</span> <span class="syn-attr">defer</span><span class="syn-tag">&gt;&lt;/script&gt;</span></div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- 3. LAYOUT -->
+            <section id="layout" class="scroll-mt-24 group-section">
+                <div class="flex items-center gap-3 mb-6 border-b pb-2">
+                    <span class="text-indigo-600 font-bold text-xl">#3</span>
+                    <h2 class="text-2xl font-bold text-slate-900">Estrutura (Layout Semântico)</h2>
+                </div>
+                <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+                    <table class="w-full text-left border-collapse">
+                        <tbody class="divide-y divide-slate-100 search-list">
+                            <tr>
+                                <td class="p-6 w-1/4 align-top font-code text-indigo-600 font-bold">&lt;header&gt;</td>
+                                <td class="p-6 align-top">
+                                    <p class="text-slate-600 text-sm mb-2">Cabeçalho (Logo, Menu, Pesquisa).</p>
+                                    <div class="code-block"><span class="syn-tag">&lt;header&gt;</span><span class="syn-comment">&lt;!-- Logo/Nav --&gt;</span><span class="syn-tag">&lt;/header&gt;</span></div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="p-6 w-1/4 align-top font-code text-indigo-600 font-bold">&lt;nav&gt;</td>
+                                <td class="p-6 align-top">
+                                    <p class="text-slate-600 text-sm mb-2">Bloco de links de navegação.</p>
+                                    <div class="code-block"><span class="syn-tag">&lt;nav&gt;</span><span class="syn-tag">&lt;a&gt;</span>Home<span class="syn-tag">&lt;/a&gt;</span>...<span class="syn-tag">&lt;/nav&gt;</span></div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="p-6 w-1/4 align-top font-code text-indigo-600 font-bold">&lt;main&gt;</td>
+                                <td class="p-6 align-top">
+                                    <p class="text-slate-600 text-sm mb-2">Conteúdo principal da página (apenas 1 por pag).</p>
+                                    <div class="code-block"><span class="syn-tag">&lt;main&gt;</span>...<span class="syn-tag">&lt;/main&gt;</span></div>
+                                </td>
+                            </tr>
+                             <tr>
+                                <td class="p-6 w-1/4 align-top font-code text-indigo-600 font-bold">&lt;section&gt;</td>
+                                <td class="p-6 align-top">
+                                    <p class="text-slate-600 text-sm mb-2">Seção temática (ex: 'Sobre', 'Serviços').</p>
+                                    <div class="code-block"><span class="syn-tag">&lt;section&gt;</span><span class="syn-tag">&lt;h2&gt;</span>Sobre<span class="syn-tag">&lt;/h2&gt;</span>...<span class="syn-tag">&lt;/section&gt;</span></div>
+                                </td>
+                            </tr>
+                             <tr>
+                                <td class="p-6 w-1/4 align-top font-code text-indigo-600 font-bold">&lt;article&gt;</td>
+                                <td class="p-6 align-top">
+                                    <p class="text-slate-600 text-sm mb-2">Conteúdo independente (Post, Card, Notícia).</p>
+                                    <div class="code-block"><span class="syn-tag">&lt;article&gt;</span><span class="syn-tag">&lt;h3&gt;</span>Título Post<span class="syn-tag">&lt;/h3&gt;</span>...<span class="syn-tag">&lt;/article&gt;</span></div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="p-6 w-1/4 align-top font-code text-indigo-600 font-bold">&lt;aside&gt;</td>
+                                <td class="p-6 align-top">
+                                    <p class="text-slate-600 text-sm mb-2">Conteúdo lateral (Sidebar, Propaganda).</p>
+                                    <div class="code-block"><span class="syn-tag">&lt;aside&gt;</span>...<span class="syn-tag">&lt;/aside&gt;</span></div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="p-6 w-1/4 align-top font-code text-indigo-600 font-bold">&lt;footer&gt;</td>
+                                <td class="p-6 align-top">
+                                    <p class="text-slate-600 text-sm mb-2">Rodapé (Copyright, Links finais).</p>
+                                    <div class="code-block"><span class="syn-tag">&lt;footer&gt;</span>&copy; 2024<span class="syn-tag">&lt;/footer&gt;</span></div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="p-6 w-1/4 align-top font-code text-indigo-600 font-bold">&lt;div&gt;</td>
+                                <td class="p-6 align-top">
+                                    <p class="text-slate-600 text-sm mb-2">Container genérico de bloco (sem valor semântico).</p>
+                                    <div class="code-block"><span class="syn-tag">&lt;div</span> <span class="syn-attr">class</span>=<span class="syn-val">"box"</span><span class="syn-tag">&gt;</span>...<span class="syn-tag">&lt;/div&gt;</span></div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+             <!-- 4. TEXTO -->
+            <section id="text" class="scroll-mt-24 group-section">
+                <div class="flex items-center gap-3 mb-6 border-b pb-2">
+                    <span class="text-emerald-600 font-bold text-xl">#4</span>
+                    <h2 class="text-2xl font-bold text-slate-900">Texto & Formatação</h2>
+                </div>
+                <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+                    <table class="w-full text-left border-collapse">
+                        <tbody class="divide-y divide-slate-100 search-list">
+                            <tr>
+                                <td class="p-6 w-1/4 align-top font-code text-emerald-600 font-bold">&lt;h1&gt;..&lt;h6&gt;</td>
+                                <td class="p-6 align-top">
+                                    <p class="text-slate-600 text-sm mb-2">Hierarquia de títulos. H1 é o principal.</p>
+                                    <div class="code-block"><span class="syn-tag">&lt;h1&gt;</span>Título Principal<span class="syn-tag">&lt;/h1&gt;</span></div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="p-6 w-1/4 align-top font-code text-emerald-600 font-bold">&lt;p&gt;</td>
+                                <td class="p-6 align-top">
+                                    <p class="text-slate-600 text-sm mb-2">Parágrafo de texto.</p>
+                                    <div class="code-block"><span class="syn-tag">&lt;p&gt;</span>Texto corrido...<span class="syn-tag">&lt;/p&gt;</span></div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="p-6 w-1/4 align-top font-code text-emerald-600 font-bold">&lt;strong&gt;</td>
+                                <td class="p-6 align-top">
+                                    <p class="text-slate-600 text-sm mb-2">Negrito semântico (Importância).</p>
+                                    <div class="code-block"><span class="syn-tag">&lt;strong&gt;</span>Atenção<span class="syn-tag">&lt;/strong&gt;</span></div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="p-6 w-1/4 align-top font-code text-emerald-600 font-bold">&lt;em&gt;</td>
+                                <td class="p-6 align-top">
+                                    <p class="text-slate-600 text-sm mb-2">Itálico semântico (Ênfase).</p>
+                                    <div class="code-block"><span class="syn-tag">&lt;em&gt;</span>Termo<span class="syn-tag">&lt;/em&gt;</span></div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="p-6 w-1/4 align-top font-code text-emerald-600 font-bold">&lt;span&gt;</td>
+                                <td class="p-6 align-top">
+                                    <p class="text-slate-600 text-sm mb-2">Container genérico inline (para estilizar parte do texto).</p>
+                                    <div class="code-block">Preço: <span class="syn-tag">&lt;span</span> <span class="syn-attr">class</span>=<span class="syn-val">"red"</span><span class="syn-tag">&gt;</span>R$ 10<span class="syn-tag">&lt;/span&gt;</span></div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="p-6 w-1/4 align-top font-code text-emerald-600 font-bold">&lt;br&gt; / &lt;hr&gt;</td>
+                                <td class="p-6 align-top">
+                                    <p class="text-slate-600 text-sm mb-2">Quebra de linha e Linha horizontal. Tags únicas.</p>
+                                    <div class="code-block">Linha 1<span class="syn-tag">&lt;br&gt;</span>Linha 2<span class="syn-tag">&lt;hr&gt;</span></div>
+                                </td>
+                            </tr>
+                             <tr>
+                                <td class="p-6 w-1/4 align-top font-code text-emerald-600 font-bold">&lt;blockquote&gt;</td>
+                                <td class="p-6 align-top">
+                                    <p class="text-slate-600 text-sm mb-2">Citação em bloco (geralmente recuada).</p>
+                                    <div class="code-block"><span class="syn-tag">&lt;blockquote&gt;</span>"Ser ou não ser..."<span class="syn-tag">&lt;/blockquote&gt;</span></div>
+                                </td>
+                            </tr>
+                             <tr>
+                                <td class="p-6 w-1/4 align-top font-code text-emerald-600 font-bold">&lt;ul&gt; / &lt;ol&gt;</td>
+                                <td class="p-6 align-top">
+                                    <p class="text-slate-600 text-sm mb-2">Listas: `ul` (Bolinhas) e `ol` (Números).</p>
+                                    <div class="code-block"><span class="syn-tag">&lt;ul&gt;</span> <span class="syn-tag">&lt;li&gt;</span>Item<span class="syn-tag">&lt;/li&gt;</span> <span class="syn-tag">&lt;/ul&gt;</span></div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+             <!-- 5. MÍDIA -->
+             <section id="media" class="scroll-mt-24 group-section">
+                <div class="flex items-center gap-3 mb-6 border-b pb-2">
+                    <span class="text-teal-500 font-bold text-xl">#5</span>
+                    <h2 class="text-2xl font-bold text-slate-900">Mídia e Embeds</h2>
+                </div>
+                <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+                    <table class="w-full text-left border-collapse">
+                        <tbody class="divide-y divide-slate-100 search-list">
+                            <tr>
+                                <td class="p-6 w-1/4 align-top font-code text-teal-600 font-bold">&lt;img&gt;</td>
+                                <td class="p-6 align-top">
+                                    <p class="text-slate-600 text-sm mb-2">Imagem. `alt` é obrigatório.</p>
+                                    <div class="code-block"><span class="syn-tag">&lt;img</span> <span class="syn-attr">src</span>=<span class="syn-val">"foto.jpg"</span> <span class="syn-attr">alt</span>=<span class="syn-val">"Gato"</span><span class="syn-tag">&gt;</span></div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="p-6 w-1/4 align-top font-code text-teal-600 font-bold">&lt;video&gt;</td>
+                                <td class="p-6 align-top">
+                                    <p class="text-slate-600 text-sm mb-2">Player de vídeo nativo.</p>
+                                    <div class="code-block"><span class="syn-tag">&lt;video</span> <span class="syn-attr">controls</span> <span class="syn-attr">width</span>=<span class="syn-val">"250"</span><span class="syn-tag">&gt;</span><br>  <span class="syn-tag">&lt;source</span> <span class="syn-attr">src</span>=<span class="syn-val">"movie.mp4"</span> <span class="syn-attr">type</span>=<span class="syn-val">"video/mp4"</span><span class="syn-tag">&gt;</span><br><span class="syn-tag">&lt;/video&gt;</span></div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="p-6 w-1/4 align-top font-code text-teal-600 font-bold">&lt;audio&gt;</td>
+                                <td class="p-6 align-top">
+                                    <p class="text-slate-600 text-sm mb-2">Player de áudio nativo.</p>
+                                    <div class="code-block"><span class="syn-tag">&lt;audio</span> <span class="syn-attr">controls</span> <span class="syn-attr">src</span>=<span class="syn-val">"som.mp3"</span><span class="syn-tag">&gt;&lt;/audio&gt;</span></div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="p-6 w-1/4 align-top font-code text-teal-600 font-bold">&lt;iframe&gt;</td>
+                                <td class="p-6 align-top">
+                                    <p class="text-slate-600 text-sm mb-2">Embutir site externo (Youtube, Maps).</p>
+                                    <div class="code-block"><span class="syn-tag">&lt;iframe</span> <span class="syn-attr">src</span>=<span class="syn-val">"https://youtube.com/..."</span><span class="syn-tag">&gt;&lt;/iframe&gt;</span></div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- 6. TABELAS -->
+            <section id="tables" class="scroll-mt-24 group-section">
+                <div class="flex items-center gap-3 mb-6 border-b pb-2">
+                    <span class="text-cyan-600 font-bold text-xl">#6</span>
+                    <h2 class="text-2xl font-bold text-slate-900">Tabelas de Dados</h2>
+                </div>
+                <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+                    <table class="w-full text-left border-collapse">
+                        <tbody class="divide-y divide-slate-100 search-list">
+                            <tr>
+                                <td class="p-6 w-1/4 align-top font-code text-cyan-600 font-bold">&lt;table&gt;</td>
+                                <td class="p-6 align-top">
+                                    <p class="text-slate-600 text-sm mb-2">Estrutura completa. `tr` (linha), `th` (cabeçalho), `td` (dado).</p>
+                                    <div class="code-block"><span class="syn-tag">&lt;table&gt;</span><br>  <span class="syn-tag">&lt;thead&gt;</span><br>    <span class="syn-tag">&lt;tr&gt;&lt;th&gt;</span>Nome<span class="syn-tag">&lt;/th&gt;&lt;/tr&gt;</span><br>  <span class="syn-tag">&lt;/thead&gt;</span><br>  <span class="syn-tag">&lt;tbody&gt;</span><br>    <span class="syn-tag">&lt;tr&gt;&lt;td&gt;</span>Ana<span class="syn-tag">&lt;/td&gt;&lt;/tr&gt;</span><br>  <span class="syn-tag">&lt;/tbody&gt;</span><br><span class="syn-tag">&lt;/table&gt;</span></div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+             <!-- 7. FORMULÁRIOS -->
+             <section id="forms" class="scroll-mt-24 group-section">
+                <div class="flex items-center gap-3 mb-6 border-b pb-2">
+                    <span class="text-orange-500 font-bold text-xl">#7</span>
+                    <h2 class="text-2xl font-bold text-slate-900">Formulários & Interação</h2>
+                </div>
+                <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+                    <table class="w-full text-left border-collapse">
+                        <tbody class="divide-y divide-slate-100 search-list">
+                            <tr>
+                                <td class="p-6 w-1/4 align-top font-code text-orange-600 font-bold">&lt;form&gt;</td>
+                                <td class="p-6 align-top">
+                                    <p class="text-slate-600 text-sm mb-2">Container do formulário.</p>
+                                    <div class="code-block"><span class="syn-tag">&lt;form</span> <span class="syn-attr">action</span>=<span class="syn-val">"/salvar"</span><span class="syn-tag">&gt;</span>...<span class="syn-tag">&lt;/form&gt;</span></div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="p-6 w-1/4 align-top font-code text-orange-600 font-bold">&lt;input&gt;</td>
+                                <td class="p-6 align-top">
+                                    <p class="text-slate-600 text-sm mb-2">Entrada de dados. Variar `type`: text, email, password, number, date, file, checkbox, radio.</p>
+                                    <div class="code-block"><span class="syn-tag">&lt;input</span> <span class="syn-attr">type</span>=<span class="syn-val">"email"</span> <span class="syn-attr">placeholder</span>=<span class="syn-val">"Seu email"</span><span class="syn-tag">&gt;</span></div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="p-6 w-1/4 align-top font-code text-orange-600 font-bold">&lt;textarea&gt;</td>
+                                <td class="p-6 align-top">
+                                    <p class="text-slate-600 text-sm mb-2">Texto longo (comentários).</p>
+                                    <div class="code-block"><span class="syn-tag">&lt;textarea</span> <span class="syn-attr">rows</span>=<span class="syn-val">"5"</span><span class="syn-tag">&gt;&lt;/textarea&gt;</span></div>
+                                </td>
+                            </tr>
+                             <tr>
+                                <td class="p-6 w-1/4 align-top font-code text-orange-600 font-bold">&lt;select&gt;</td>
+                                <td class="p-6 align-top">
+                                    <p class="text-slate-600 text-sm mb-2">Dropdown menu.</p>
+                                    <div class="code-block"><span class="syn-tag">&lt;select&gt;</span><br>  <span class="syn-tag">&lt;option</span> <span class="syn-attr">value</span>=<span class="syn-val">"1"</span><span class="syn-tag">&gt;</span>Opção A<span class="syn-tag">&lt;/option&gt;</span><br><span class="syn-tag">&lt;/select&gt;</span></div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="p-6 w-1/4 align-top font-code text-orange-600 font-bold">&lt;button&gt;</td>
+                                <td class="p-6 align-top">
+                                    <p class="text-slate-600 text-sm mb-2">Botão de ação ou envio.</p>
+                                    <div class="code-block"><span class="syn-tag">&lt;button</span> <span class="syn-attr">type</span>=<span class="syn-val">"submit"</span><span class="syn-tag">&gt;</span>Enviar<span class="syn-tag">&lt;/button&gt;</span></div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- ============================================= -->
+            <!-- JAVASCRIPT SECTIONS -->
+            <!-- ============================================= -->
+
+            <!-- 8. JS VARIABLES & TYPES -->
+            <section id="js-vars" class="scroll-mt-24 group-section">
+                <div class="flex items-center gap-3 mb-6 border-b pb-2">
+                    <span class="text-pink-500 font-bold text-xl">#8</span>
+                    <h2 class="text-2xl font-bold text-slate-900">JS: Variáveis & Tipos</h2>
+                </div>
+                <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+                    <table class="w-full text-left border-collapse">
+                        <tbody class="divide-y divide-slate-100 search-list">
+                            <tr>
+                                <td class="p-6 w-1/4 align-top font-code text-pink-600 font-bold">let / const</td>
+                                <td class="p-6 align-top">
+                                    <p class="text-slate-600 text-sm mb-2">Use `const` para valores fixos e `let` para valores que mudam. Evite `var`.</p>
+                                    <div class="code-block"><span class="syn-kw">const</span> PI = <span class="syn-num">3.14</span>;<br><span class="syn-kw">let</span> contador = <span class="syn-num">0</span>;<br>contador = <span class="syn-num">1</span>;</div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="p-6 w-1/4 align-top font-code text-pink-600 font-bold">Tipos Primitivos</td>
+                                <td class="p-6 align-top">
+                                    <p class="text-slate-600 text-sm mb-2">Strings, Numbers, Booleans.</p>
+                                    <div class="code-block"><span class="syn-kw">let</span> texto = <span class="syn-str">"Olá"</span>;<br><span class="syn-kw">let</span> numero = <span class="syn-num">10.5</span>;<br><span class="syn-kw">let</span> ativo = <span class="syn-kw">true</span>;</div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="p-6 w-1/4 align-top font-code text-pink-600 font-bold">Template String</td>
+                                <td class="p-6 align-top">
+                                    <p class="text-slate-600 text-sm mb-2">Interpolação de texto com crase ` `.</p>
+                                    <div class="code-block"><span class="syn-kw">const</span> nome = <span class="syn-str">"Ana"</span>;<br><span class="syn-func">alert</span>(<span class="syn-str">`Olá ${nome}!`</span>);</div>
+                                </td>
+                            </tr>
+                             <tr>
+                                <td class="p-6 w-1/4 align-top font-code text-pink-600 font-bold">Object { }</td>
+                                <td class="p-6 align-top">
+                                    <p class="text-slate-600 text-sm mb-2">Estrutura de Chave/Valor.</p>
+                                    <div class="code-block"><span class="syn-kw">const</span> user = { nome: <span class="syn-str">"Bob"</span>, idade: <span class="syn-num">30</span> };<br>console.<span class="syn-func">log</span>(user.nome);</div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- 9. JS CONTROL -->
+            <section id="js-control" class="scroll-mt-24 group-section">
+                <div class="flex items-center gap-3 mb-6 border-b pb-2">
+                    <span class="text-pink-600 font-bold text-xl">#9</span>
+                    <h2 class="text-2xl font-bold text-slate-900">JS: Controle de Fluxo</h2>
+                </div>
+                <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+                    <table class="w-full text-left border-collapse">
+                        <tbody class="divide-y divide-slate-100 search-list">
+                            <tr>
+                                <td class="p-6 w-1/4 align-top font-code text-pink-600 font-bold">if / else</td>
+                                <td class="p-6 align-top">
+                                    <p class="text-slate-600 text-sm mb-2">Condicional básica.</p>
+                                    <div class="code-block"><span class="syn-kw">if</span> (idade >= <span class="syn-num">18</span>) {<br>  <span class="syn-func">alert</span>(<span class="syn-str">"Adulto"</span>);<br>} <span class="syn-kw">else</span> {<br>  <span class="syn-func">alert</span>(<span class="syn-str">"Menor"</span>);<br>}</div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="p-6 w-1/4 align-top font-code text-pink-600 font-bold">Operadores Lógicos</td>
+                                <td class="p-6 align-top">
+                                    <p class="text-slate-600 text-sm mb-2">&& (E), || (OU), ! (NÃO).</p>
+                                    <div class="code-block"><span class="syn-kw">if</span> (ativo && logado) { ... }<br><span class="syn-kw">if</span> (vip || admin) { ... }</div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="p-6 w-1/4 align-top font-code text-pink-600 font-bold">switch</td>
+                                <td class="p-6 align-top">
+                                    <p class="text-slate-600 text-sm mb-2">Múltiplas escolhas baseadas em valor.</p>
+                                    <div class="code-block"><span class="syn-kw">switch</span>(cor) {<br>  <span class="syn-kw">case</span> <span class="syn-str">"azul"</span>: ... <span class="syn-kw">break</span>;<br>  <span class="syn-kw">default</span>: ...<br>}</div>
+                                </td>
+                            </tr>
+                             <tr>
+                                <td class="p-6 w-1/4 align-top font-code text-pink-600 font-bold">Ternário ? :</td>
+                                <td class="p-6 align-top">
+                                    <p class="text-slate-600 text-sm mb-2">If/Else curto em uma linha.</p>
+                                    <div class="code-block"><span class="syn-kw">let</span> status = idade >= <span class="syn-num">18</span> ? <span class="syn-str">"Maior"</span> : <span class="syn-str">"Menor"</span>;</div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+             <!-- 10. JS LOOPS -->
+             <section id="js-loops" class="scroll-mt-24 group-section">
+                <div class="flex items-center gap-3 mb-6 border-b pb-2">
+                    <span class="text-pink-700 font-bold text-xl">#10</span>
+                    <h2 class="text-2xl font-bold text-slate-900">JS: Loops (Repetição)</h2>
+                </div>
+                <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+                    <table class="w-full text-left border-collapse">
+                        <tbody class="divide-y divide-slate-100 search-list">
+                            <tr>
+                                <td class="p-6 w-1/4 align-top font-code text-pink-700 font-bold">for</td>
+                                <td class="p-6 align-top">
+                                    <p class="text-slate-600 text-sm mb-2">Loop clássico com contador.</p>
+                                    <div class="code-block"><span class="syn-kw">for</span> (<span class="syn-kw">let</span> i = <span class="syn-num">0</span>; i < <span class="syn-num">5</span>; i++) {<br>  console.<span class="syn-func">log</span>(i);<br>}</div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="p-6 w-1/4 align-top font-code text-pink-700 font-bold">for...of</td>
+                                <td class="p-6 align-top">
+                                    <p class="text-slate-600 text-sm mb-2">Loop moderno para Arrays.</p>
+                                    <div class="code-block"><span class="syn-kw">const</span> frutas = [<span class="syn-str">"Uva"</span>, <span class="syn-str">"Maçã"</span>];<br><span class="syn-kw">for</span> (<span class="syn-kw">let</span> fruta <span class="syn-kw">of</span> frutas) {<br>  console.<span class="syn-func">log</span>(fruta);<br>}</div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="p-6 w-1/4 align-top font-code text-pink-700 font-bold">while</td>
+                                <td class="p-6 align-top">
+                                    <p class="text-slate-600 text-sm mb-2">Repete enquanto condição for verdadeira.</p>
+                                    <div class="code-block"><span class="syn-kw">while</span> (contador < <span class="syn-num">10</span>) { ... }</div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- 11. JS FUNCTIONS -->
+            <section id="js-functions" class="scroll-mt-24 group-section">
+                <div class="flex items-center gap-3 mb-6 border-b pb-2">
+                    <span class="text-fuchsia-600 font-bold text-xl">#11</span>
+                    <h2 class="text-2xl font-bold text-slate-900">JS: Funções</h2>
+                </div>
+                <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+                    <table class="w-full text-left border-collapse">
+                        <tbody class="divide-y divide-slate-100 search-list">
+                            <tr>
+                                <td class="p-6 w-1/4 align-top font-code text-fuchsia-600 font-bold">function</td>
+                                <td class="p-6 align-top">
+                                    <p class="text-slate-600 text-sm mb-2">Declaração clássica.</p>
+                                    <div class="code-block"><span class="syn-kw">function</span> <span class="syn-func">somar</span>(a, b) {<br>  <span class="syn-kw">return</span> a + b;<br>}</div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="p-6 w-1/4 align-top font-code text-fuchsia-600 font-bold">Arrow Function</td>
+                                <td class="p-6 align-top">
+                                    <p class="text-slate-600 text-sm mb-2">Declaração moderna (ES6). Curta.</p>
+                                    <div class="code-block"><span class="syn-kw">const</span> <span class="syn-func">somar</span> = (a, b) => a + b;<br><span class="syn-kw">const</span> <span class="syn-func">ola</span> = () => <span class="syn-str">"Oi"</span>;</div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+             <!-- 12. JS DOM -->
+             <section id="js-dom" class="scroll-mt-24 group-section">
+                <div class="flex items-center gap-3 mb-6 border-b pb-2">
+                    <span class="text-yellow-500 font-bold text-xl">#12</span>
+                    <h2 class="text-2xl font-bold text-slate-900">JS: DOM & Seletores</h2>
+                </div>
+                <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+                    <table class="w-full text-left border-collapse">
+                        <tbody class="divide-y divide-slate-100 search-list">
+                            <tr>
+                                <td class="p-6 w-1/4 align-top font-code text-yellow-600 font-bold">querySelector</td>
+                                <td class="p-6 align-top">
+                                    <p class="text-slate-600 text-sm mb-2">Seleciona o PRIMEIRO elemento que bater (CSS selector).</p>
+                                    <div class="code-block"><span class="syn-kw">const</span> btn = document.<span class="syn-func">querySelector</span>(<span class="syn-str">".btn-salvar"</span>);</div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="p-6 w-1/4 align-top font-code text-yellow-600 font-bold">querySelectorAll</td>
+                                <td class="p-6 align-top">
+                                    <p class="text-slate-600 text-sm mb-2">Seleciona TODOS os elementos (retorna NodeList).</p>
+                                    <div class="code-block"><span class="syn-kw">const</span> items = document.<span class="syn-func">querySelectorAll</span>(<span class="syn-str">"li"</span>);</div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="p-6 w-1/4 align-top font-code text-yellow-600 font-bold">getElementById</td>
+                                <td class="p-6 align-top">
+                                    <p class="text-slate-600 text-sm mb-2">Seleciona pelo ID (rápido).</p>
+                                    <div class="code-block"><span class="syn-kw">const</span> header = document.<span class="syn-func">getElementById</span>(<span class="syn-str">"topo"</span>);</div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="p-6 w-1/4 align-top font-code text-yellow-600 font-bold">innerHTML</td>
+                                <td class="p-6 align-top">
+                                    <p class="text-slate-600 text-sm mb-2">Lê/Altera HTML interno.</p>
+                                    <div class="code-block">div.innerHTML = <span class="syn-str">"&lt;strong&gt;Oi&lt;/strong&gt;"</span>;</div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="p-6 w-1/4 align-top font-code text-yellow-600 font-bold">classList</td>
+                                <td class="p-6 align-top">
+                                    <p class="text-slate-600 text-sm mb-2">Manipula classes CSS.</p>
+                                    <div class="code-block">el.classList.<span class="syn-func">add</span>(<span class="syn-str">"active"</span>);<br>el.classList.<span class="syn-func">remove</span>(<span class="syn-str">"hide"</span>);<br>el.classList.<span class="syn-func">toggle</span>(<span class="syn-str">"dark"</span>);</div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="p-6 w-1/4 align-top font-code text-yellow-600 font-bold">createElement</td>
+                                <td class="p-6 align-top">
+                                    <p class="text-slate-600 text-sm mb-2">Cria novo elemento na memória.</p>
+                                    <div class="code-block"><span class="syn-kw">const</span> p = document.<span class="syn-func">createElement</span>(<span class="syn-str">"p"</span>);<br>document.body.<span class="syn-func">appendChild</span>(p);</div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+             <!-- 13. JS EVENTS -->
+             <section id="js-events" class="scroll-mt-24 group-section">
+                <div class="flex items-center gap-3 mb-6 border-b pb-2">
+                    <span class="text-yellow-600 font-bold text-xl">#13</span>
+                    <h2 class="text-2xl font-bold text-slate-900">JS: Eventos</h2>
+                </div>
+                <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+                    <table class="w-full text-left border-collapse">
+                        <tbody class="divide-y divide-slate-100 search-list">
+                            <tr>
+                                <td class="p-6 w-1/4 align-top font-code text-yellow-600 font-bold">addEventListener</td>
+                                <td class="p-6 align-top">
+                                    <p class="text-slate-600 text-sm mb-2">Escuta eventos.</p>
+                                    <div class="code-block">btn.<span class="syn-func">addEventListener</span>(<span class="syn-str">"click"</span>, () => {<br>  <span class="syn-func">alert</span>(<span class="syn-str">"Click!"</span>);<br>});</div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="p-6 w-1/4 align-top font-code text-yellow-600 font-bold">Tipos Comuns</td>
+                                <td class="p-6 align-top">
+                                    <p class="text-slate-600 text-sm mb-2">Lista de eventos úteis.</p>
+                                    <div class="code-block"><span class="syn-str">"click"</span>, <span class="syn-str">"submit"</span>, <span class="syn-str">"input"</span>, <span class="syn-str">"change"</span>, <span class="syn-str">"scroll"</span>, <span class="syn-str">"keydown"</span></div>
+                                </td>
+                            </tr>
+                             <tr>
+                                <td class="p-6 w-1/4 align-top font-code text-yellow-600 font-bold">event.preventDefault()</td>
+                                <td class="p-6 align-top">
+                                    <p class="text-slate-600 text-sm mb-2">Impede comportamento padrão (ex: enviar form e recarregar).</p>
+                                    <div class="code-block">form.<span class="syn-func">addEventListener</span>(<span class="syn-str">"submit"</span>, (e) => {<br>  e.<span class="syn-func">preventDefault</span>();<br>});</div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- 14. JS ARRAYS -->
+            <section id="js-arrays" class="scroll-mt-24 group-section">
+                <div class="flex items-center gap-3 mb-6 border-b pb-2">
+                    <span class="text-cyan-500 font-bold text-xl">#14</span>
+                    <h2 class="text-2xl font-bold text-slate-900">JS: Arrays & Dados</h2>
+                </div>
+                <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+                    <table class="w-full text-left border-collapse">
+                        <tbody class="divide-y divide-slate-100 search-list">
+                             <tr>
+                                <td class="p-6 w-1/4 align-top font-code text-cyan-600 font-bold">push / pop</td>
+                                <td class="p-6 align-top">
+                                    <p class="text-slate-600 text-sm mb-2">Adiciona/Remove do final.</p>
+                                    <div class="code-block">arr.<span class="syn-func">push</span>(<span class="syn-num">1</span>); <span class="syn-comment">// Adiciona</span><br>arr.<span class="syn-func">pop</span>();    <span class="syn-comment">// Remove último</span></div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="p-6 w-1/4 align-top font-code text-cyan-600 font-bold">map()</td>
+                                <td class="p-6 align-top">
+                                    <p class="text-slate-600 text-sm mb-2">Transforma cada item e retorna novo array.</p>
+                                    <div class="code-block"><span class="syn-kw">const</span> dobro = nums.<span class="syn-func">map</span>(n => n * <span class="syn-num">2</span>);</div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="p-6 w-1/4 align-top font-code text-cyan-600 font-bold">filter()</td>
+                                <td class="p-6 align-top">
+                                    <p class="text-slate-600 text-sm mb-2">Retorna novo array apenas com itens que passam no teste.</p>
+                                    <div class="code-block"><span class="syn-kw">const</span> maior = nums.<span class="syn-func">filter</span>(n => n > <span class="syn-num">10</span>);</div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="p-6 w-1/4 align-top font-code text-cyan-600 font-bold">find()</td>
+                                <td class="p-6 align-top">
+                                    <p class="text-slate-600 text-sm mb-2">Retorna o PRIMEIRO item achado.</p>
+                                    <div class="code-block"><span class="syn-kw">const</span> user = users.<span class="syn-func">find</span>(u => u.id === <span class="syn-num">1</span>);</div>
+                                </td>
+                            </tr>
+                             <tr>
+                                <td class="p-6 w-1/4 align-top font-code text-cyan-600 font-bold">forEach()</td>
+                                <td class="p-6 align-top">
+                                    <p class="text-slate-600 text-sm mb-2">Executa algo para cada item (sem retorno).</p>
+                                    <div class="code-block">nomes.<span class="syn-func">forEach</span>(n => console.<span class="syn-func">log</span>(n));</div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+             <!-- 15. JS ASYNC -->
+             <section id="js-async" class="scroll-mt-24 group-section">
+                <div class="flex items-center gap-3 mb-6 border-b pb-2">
+                    <span class="text-sky-600 font-bold text-xl">#15</span>
+                    <h2 class="text-2xl font-bold text-slate-900">JS: Async & API</h2>
+                </div>
+                <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+                    <table class="w-full text-left border-collapse">
+                        <tbody class="divide-y divide-slate-100 search-list">
+                            <tr>
+                                <td class="p-6 w-1/4 align-top font-code text-sky-600 font-bold">fetch()</td>
+                                <td class="p-6 align-top">
+                                    <p class="text-slate-600 text-sm mb-2">Faz requisições HTTP.</p>
+                                    <div class="code-block"><span class="syn-func">fetch</span>(<span class="syn-str">"https://api.com/dados"</span>)<br>  .<span class="syn-func">then</span>(res => res.<span class="syn-func">json</span>())<br>  .<span class="syn-func">then</span>(data => console.<span class="syn-func">log</span>(data));</div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="p-6 w-1/4 align-top font-code text-sky-600 font-bold">async / await</td>
+                                <td class="p-6 align-top">
+                                    <p class="text-slate-600 text-sm mb-2">Sintaxe moderna para promessas. Mais limpo.</p>
+                                    <div class="code-block"><span class="syn-kw">async</span> <span class="syn-kw">function</span> <span class="syn-func">carregar</span>() {<br>  <span class="syn-kw">const</span> res = <span class="syn-kw">await</span> <span class="syn-func">fetch</span>(<span class="syn-str">"url"</span>);<br>  <span class="syn-kw">const</span> json = <span class="syn-kw">await</span> res.<span class="syn-func">json</span>();<br>}</div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+             <!-- 16. STORAGE & JSON -->
+             <section id="js-storage" class="scroll-mt-24 group-section">
+                <div class="flex items-center gap-3 mb-6 border-b pb-2">
+                    <span class="text-slate-600 font-bold text-xl">#16</span>
+                    <h2 class="text-2xl font-bold text-slate-900">JSON & Storage</h2>
+                </div>
+                <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+                    <table class="w-full text-left border-collapse">
+                        <tbody class="divide-y divide-slate-100 search-list">
+                            <tr>
+                                <td class="p-6 w-1/4 align-top font-code text-slate-600 font-bold">JSON.parse / stringify</td>
+                                <td class="p-6 align-top">
+                                    <p class="text-slate-600 text-sm mb-2">Converte Objeto <-> Texto.</p>
+                                    <div class="code-block"><span class="syn-kw">const</span> str = JSON.<span class="syn-func">stringify</span>({id:1});<br><span class="syn-kw">const</span> obj = JSON.<span class="syn-func">parse</span>(str);</div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="p-6 w-1/4 align-top font-code text-slate-600 font-bold">localStorage</td>
+                                <td class="p-6 align-top">
+                                    <p class="text-slate-600 text-sm mb-2">Salva dados no navegador (persiste).</p>
+                                    <div class="code-block">localStorage.<span class="syn-func">setItem</span>(<span class="syn-str">"chave"</span>, <span class="syn-str">"valor"</span>);<br><span class="syn-kw">const</span> v = localStorage.<span class="syn-func">getItem</span>(<span class="syn-str">"chave"</span>);</div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Script de Filtro -->
+    <script>
+        const searchInput = document.getElementById('searchInput');
+        const sections = document.querySelectorAll('.group-section');
+
+        searchInput.addEventListener('input', (e) => {
+            const term = e.target.value.toLowerCase();
+
+            sections.forEach(section => {
+                const rows = section.querySelectorAll('tbody tr');
+                let hasVisibleRow = false;
+
+                rows.forEach(row => {
+                    const text = row.innerText.toLowerCase();
+                    if(text.includes(term)) {
+                        row.style.display = 'table-row';
+                        hasVisibleRow = true;
+                    } else {
+                        row.style.display = 'none';
+                    }
+                });
+
+                if(hasVisibleRow) {
+                    section.style.display = 'block';
+                } else {
+                    section.style.display = 'none';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
